@@ -51,7 +51,11 @@ function Dashboard({ user, onLogout }) {
         </p>
 
         <div className="dashboard-grid">
-          <div className="dashboard-card">
+          <div
+            className="dashboard-card"
+            onClick={() => setShowSchemes(true)}
+            style={{ cursor: "pointer" }}
+          >
             <h2>🎓</h2>
             <h3>Find Scholarships</h3>
             <p>Discover scholarships matching your profile.</p>
@@ -59,7 +63,10 @@ function Dashboard({ user, onLogout }) {
 
           <div
             className="dashboard-card"
-            onClick={() => setShowSchemes(true)}
+            onClick={() => {
+              
+              setShowSchemes(true);
+            }}
             style={{ cursor: "pointer" }}
           >
             <h2>🏛️</h2>

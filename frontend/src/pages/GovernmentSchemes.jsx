@@ -24,6 +24,7 @@ function GovernmentSchemes({ onBack }) {
         }
 
         const data = await response.json();
+        
 
         setSchemes(data.schemes || []);
       } catch (err) {
