@@ -406,6 +406,8 @@ def get_government_schemes():
         }
 
     except Exception as error:
+        print("GOVERNMENT SCHEMES DATABASE ERROR:", repr(error))
+
         raise HTTPException(
             status_code=500,
             detail="Unable to fetch government schemes"
