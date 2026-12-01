@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../config";
 import React, { useState, useEffect } from "react";
 import "./GovernmentSchemes.css";
 import SchemeDetails from "./SchemeDetails";
@@ -16,7 +16,7 @@ function GovernmentSchemes({ onBack }) {
         setError("");
 
         const response = await fetch(
-          "http://127.0.0.1:8000/government-schemes"
+          `${API_BASE_URL}/government-schemes`
         );
 
         if (!response.ok) {

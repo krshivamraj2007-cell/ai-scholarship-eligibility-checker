@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../config";
 import React, { useEffect, useState } from "react";
 
 function EligibleScholarships({ user, onBack }) {
@@ -18,7 +18,7 @@ function EligibleScholarships({ user, onBack }) {
         }
 
         const response = await fetch(
-          `http://127.0.0.1:8000/eligible-schemes/${user.id}`
+            `${API_BASE_URL}/eligible-schemes/${user.id}`
         );
 
         const data = await response.json();

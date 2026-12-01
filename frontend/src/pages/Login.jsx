@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../config";
 import React, { useState } from "react";
 import "./Login.css";
 
@@ -25,7 +25,7 @@ function Login({ onBack, onRegister, onLoginSuccess }) {
     setMessage("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/login", {
+      const response = await fetch(`${API_BASE_URL}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

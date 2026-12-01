@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../config";
 import React, { useState } from "react";
 import "./StudentProfile.css";
 
@@ -31,7 +31,7 @@ function StudentProfile({ user, onBack }) {
             const token = localStorage.getItem("access_token");
 
             const response = await fetch(
-        `http://127.0.0.1:8000/student-profile/${user.id}`,
+        `${API_BASE_URL}/student-profile/${user.id}`,
       {
             method: "POST",
             headers: {

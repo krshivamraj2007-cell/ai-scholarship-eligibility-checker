@@ -1,4 +1,5 @@
 
+import { API_BASE_URL } from "../config";
 import "./Register.css";
 
 import React, { useState } from "react";
@@ -33,7 +34,7 @@ const handleSubmit = async (e) => {
   setMessage("");
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/register", {
+    const response = await fetch(`${API_BASE_URL}/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

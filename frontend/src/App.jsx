@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config";
 import AIChat from "./components/AIChat";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -17,7 +18,7 @@ const [isLoggedIn, setIsLoggedIn] = useState(
   Boolean(localStorage.getItem("access_token"))
 );
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/health")
+    fetch(`${API_BASE_URL}/health`)
       .then((response) => {
         if (!response.ok) throw new Error("Backend unavailable");
         return response.json();

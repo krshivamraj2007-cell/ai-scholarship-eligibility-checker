@@ -1,14 +1,19 @@
 
+import os
 import requests
 
+# Local Ollama by default; hosted URL can be configured during deployment
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://localhost:11434/api/generate"
+)
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3.2:3b"
+MODEL_NAME = os.getenv("MODEL_NAME", "llama3.2:3b")
 
 
 def ask_ai(prompt: str) -> str:
     """
-    Send a prompt to the locally running Ollama model.
+    Send a prompt to the configured Ollama model.
     """
 
     try:
@@ -32,7 +37,7 @@ def ask_ai(prompt: str) -> str:
         )
 
     except requests.exceptions.ConnectionError:
-        return "Ollama is not running. Please start Ollama and try again."
+        return "AI service is currently unavailable."
 
     except requests.exceptions.Timeout:
         return "The AI model took too long to respond. Please try again."
