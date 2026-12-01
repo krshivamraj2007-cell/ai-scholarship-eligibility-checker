@@ -1,36 +1,52 @@
-import AIChat from "../components/AIChat";
-import GovernmentSchemes from "./GovernmentSchemes";
-import StudentProfile from "./StudentProfile";
+
 import React, { useState } from "react";
 import "./Dashboard.css";
 
+import EligibleScholarships from "./EligibleScholarships";
+import GovernmentSchemes from "./GovernmentSchemes";
+import StudentProfile from "./StudentProfile";
+import AIChat from "../components/AIChat";
+
 function Dashboard({ user, onLogout }) {
-  const [showProfile, setShowProfile] = useState(false);
-  const [showSchemes, setShowSchemes] = useState(false);
-  const [showAIChat, setShowAIChat] = useState(false);
-  if (showProfile) {
-  return (
-    <StudentProfile
-      user={user}
-      onBack={() => setShowProfile(false)}
-    />
-  );
-}
-  if (showSchemes) {
-  return (
-    <GovernmentSchemes
-      onBack={() => setShowSchemes(false)}
-    />
-  );
-}
-  if (showAIChat) {
-  return (
-    <AIChat
-      userId={user?.id}
-      onBack={() => setShowAIChat(false)}
-    />
-  );
-}
+  const [activePage, setActivePage] = useState("dashboard");
+
+  // Open the selected page
+  if (activePage === "profile") {
+    return (
+      <StudentProfile
+        user={user}
+        onBack={() => setActivePage("dashboard")}
+      />
+    );
+  }
+
+  if (activePage === "eligible") {
+    return (
+      <EligibleScholarships
+        user={user}
+        onBack={() => setActivePage("dashboard")}
+      />
+    );
+  }
+
+  if (activePage === "schemes") {
+    return (
+      <GovernmentSchemes
+        onBack={() => setActivePage("dashboard")}
+      />
+    );
+  }
+
+  if (activePage === "ai-chat") {
+    return (
+      <AIChat
+        userId={user?.id}
+        onBack={() => setActivePage("dashboard")}
+      />
+    );
+  }
+
+  // Main dashboard
   return (
     <div className="dashboard-container">
       <nav className="navbar">
@@ -44,54 +60,69 @@ function Dashboard({ user, onLogout }) {
       </nav>
 
       <div className="dashboard-content">
-        <h1>Welcome, {user?.full_name || "Student"}! 👋</h1>
+        <h1>
+          Welcome, {user?.full_name || "Student"}! 👋
+        </h1>
 
-        <p>
-          Your ScholarAI journey starts here.
-        </p>
+        <p>Your ScholarAI journey starts here.</p>
 
         <div className="dashboard-grid">
+
+          {/* Find Scholarships */}
           <div
             className="dashboard-card"
-            onClick={() => setShowSchemes(true)}
+            onClick={() => setActivePage("eligible")}
             style={{ cursor: "pointer" }}
           >
             <h2>🎓</h2>
             <h3>Find Scholarships</h3>
-            <p>Discover scholarships matching your profile.</p>
+            <p>
+              Discover scholarships for which you meet the
+              eligibility criteria.
+            </p>
           </div>
 
+          {/* Government Schemes */}
           <div
             className="dashboard-card"
-            onClick={() => {
-              
-              setShowSchemes(true);
-            }}
+            onClick={() => setActivePage("schemes")}
             style={{ cursor: "pointer" }}
           >
             <h2>🏛️</h2>
             <h3>Government Schemes</h3>
-            <p>Explore financial assistance programs.</p>
+            <p>
+              Explore all available government financial
+              assistance programs.
+            </p>
           </div>
+
+          {/* Student Profile */}
           <div
             className="dashboard-card"
-            onClick={() => setShowProfile(true)}
+            onClick={() => setActivePage("profile")}
             style={{ cursor: "pointer" }}
           >
             <h2>👤</h2>
             <h3>My Profile</h3>
-            <p>Manage your student information.</p>
+            <p>
+              View and manage your student information.
+            </p>
           </div>
 
+          {/* AI Assistant */}
           <div
             className="dashboard-card"
-            onClick={() => setShowAIChat(true)}
+            onClick={() => setActivePage("ai-chat")}
             style={{ cursor: "pointer" }}
           >
             <h2>🤖</h2>
             <h3>AI Assistant</h3>
-            <p>Get scholarship eligibility guidance.</p>
+            <p>
+              Get personalized scholarship guidance from
+              your AI assistant.
+            </p>
           </div>
+
         </div>
       </div>
     </div>

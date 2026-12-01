@@ -400,7 +400,7 @@ def get_government_schemes():
             detail="Unable to fetch government schemes"
         )
 
-@app.get("/eligible-schemes/{user_id}")
+
 
 @app.get("/eligible-schemes/{user_id}")
 def get_eligible_schemes(user_id: int):
